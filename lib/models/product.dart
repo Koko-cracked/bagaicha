@@ -3,7 +3,7 @@ class Product {
   final String name;
   final String description;
   final double price;
-  final String imageUrl;
+  final List<String> imageUrl;
   final bool isOnSale;
   final double? originalPrice;
   final String category;
@@ -27,7 +27,7 @@ final List<Product> festiveProducts = [
     name: 'Dashain Jamara Set',
     description: 'Traditional flowers for Dashain festival',
     price: 2500,
-    imageUrl: 'assets/images/dashain_jamara.jpg',
+    imageUrl: ['assets/images/dashain_jamara.jpg'],
     category: 'Festive',
   ),
   Product(
@@ -35,7 +35,7 @@ final List<Product> festiveProducts = [
     name: 'Tihar Sayapatri Mala Set',
     description: 'Fresh marigolds for Tihar celebrations',
     price: 1800,
-    imageUrl: 'assets/images/marigold_necklace.jpg',
+    imageUrl: ['assets/images/marigold_necklace.jpg'],
     category: 'Festive',
   ),
   Product(
@@ -43,7 +43,7 @@ final List<Product> festiveProducts = [
     name: 'Festival Rose Arrangement',
     description: 'Elegant roses for special occasions',
     price: 2200,
-    imageUrl: 'assets/images/festival_roses.jpg',
+    imageUrl: ['assets/images/festival_roses.jpg'],
     category: 'Festive',
   ),
   Product(
@@ -51,7 +51,7 @@ final List<Product> festiveProducts = [
     name: 'Traditional Flower Basket',
     description: 'Perfect for puja and celebrations',
     price: 3000,
-    imageUrl: 'assets/images/traditional_basket.jpg',
+    imageUrl: ['assets/images/traditional_basket.jpg'],
     category: 'Festive',
   ),
 ];
@@ -64,7 +64,7 @@ final List<Product> saleProducts = [
     description: 'Limited time offer',
     price: 1200,
     originalPrice: 2000,
-    imageUrl: 'assets/images/festival_roses.jpg',
+    imageUrl: ['assets/images/festival_roses.jpg'],
     isOnSale: true,
     category: 'Sale',
   ),
@@ -74,7 +74,7 @@ final List<Product> saleProducts = [
     description: 'Fresh lilies on clearance',
     price: 1500,
     originalPrice: 2500,
-    imageUrl: 'assets/images/marigold_necklace.jpg',
+    imageUrl: ['assets/images/marigold_necklace.jpg'],
     isOnSale: true,
     category: 'Sale',
   ),
@@ -84,7 +84,7 @@ final List<Product> saleProducts = [
     description: 'Beautiful orchids at great price',
     price: 1800,
     originalPrice: 3000,
-    imageUrl: 'assets/images/dashain_jamara.jpg',
+    imageUrl: ['assets/images/dashain_jamara.jpg'],
     isOnSale: true,
     category: 'Sale',
   ),
