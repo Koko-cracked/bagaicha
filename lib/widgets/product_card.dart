@@ -39,7 +39,7 @@ class ProductCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  product.price.toString(),
+                  'Rs.${product.price}',
                   style: const TextStyle(color: Colors.grey),
                 ),
               ],

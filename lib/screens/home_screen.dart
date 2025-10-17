@@ -4,6 +4,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import '../styles/app_styles.dart';
 import '../models/product.dart';
 import '../widgets/product_card.dart';
+import 'product_page.dart';
 
 class HomeScreen extends StatefulWidget {
   final CarouselImages carouselImages;
@@ -107,7 +108,13 @@ class HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
-                        // Navigate to product details
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                ProductPage(product: festiveProducts[index]),
+                          ),
+                        ); // Navigate to product details
                       },
                       child: Container(
                         width: 200,
@@ -136,7 +143,13 @@ class HomeScreenState extends State<HomeScreen> {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      // Navigate to product details
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              ProductPage(product: saleProducts[index]),
+                        ),
+                      );
                     },
 
                     child: ProductCard(
