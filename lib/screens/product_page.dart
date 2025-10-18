@@ -98,6 +98,42 @@ class _ProductPageState extends State<ProductPage> {
               'Rs.${widget.product.price}',
               style: Theme.of(context).textTheme.bodyLarge,
             ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                ElevatedButton(
+                  style: ButtonStyle(
+                    backgroundColor: MaterialStateProperty.all(
+                      const Color.fromARGB(255, 136, 193, 125),
+                    ),
+                  ),
+                  onPressed: _decrementQuantity,
+                  child: Text(
+                    "-",
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Text(
+                    '$quantity',
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+                ElevatedButton(
+                  style: ButtonStyle(
+                    backgroundColor: MaterialStateProperty.all(
+                      const Color.fromARGB(255, 136, 193, 125),
+                    ),
+                  ),
+                  onPressed: _incrementQuantity,
+                  child: Text(
+                    "+",
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
