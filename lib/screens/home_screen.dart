@@ -49,7 +49,7 @@ class HomeScreenState extends State<HomeScreen> {
               const Text('Now Trending', style: AppStyles.titleMedium),
               AppStyles.sectionSpacing,
               CarouselSlider(
-                carouselController: _carouselSliderController, // 👈 Connected
+                carouselController: _carouselSliderController,
                 options: CarouselOptions(
                   height: 250,
                   autoPlay: true,

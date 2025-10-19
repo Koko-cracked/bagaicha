@@ -83,6 +83,7 @@ class _ProductPageState extends State<ProductPage> {
                 );
               }).toList(),
             ),
+
             const SizedBox(height: 20),
             Text(
               widget.product.name,
@@ -103,7 +104,7 @@ class _ProductPageState extends State<ProductPage> {
               children: [
                 ElevatedButton(
                   style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(
+                    backgroundColor: WidgetStateProperty.all(
                       const Color.fromARGB(255, 136, 193, 125),
                     ),
                   ),
@@ -122,7 +123,7 @@ class _ProductPageState extends State<ProductPage> {
                 ),
                 ElevatedButton(
                   style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(
+                    backgroundColor: WidgetStateProperty.all(
                       const Color.fromARGB(255, 136, 193, 125),
                     ),
                   ),
@@ -133,6 +134,25 @@ class _ProductPageState extends State<ProductPage> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton.icon(
+              onPressed: () {
+                // handle add to cart
+              },
+              icon: const Icon(Icons.shopping_cart),
+              label: Text(
+                "Add to Cart",
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              style: ElevatedButton.styleFrom(
+                iconColor: const Color.fromARGB(255, 0, 0, 0),
+                backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+                minimumSize: const Size(double.infinity, 50),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
             ),
           ],
         ),
