@@ -3,6 +3,7 @@ import '../models/product.dart';
 import '../styles/app_styles.dart';
 import '../widgets/product_card.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:cupertino_icons/cupertino_icons.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -18,6 +19,7 @@ class _ProductPageState extends State<ProductPage> {
       CarouselSliderController();
   int _currentCarouselIndex = 0;
   int quantity = 1;
+  final TextEditingController _searchController = TextEditingController();
 
   void _incrementQuantity() => setState(() => quantity++);
   void _decrementQuantity() => setState(() {
@@ -27,10 +29,43 @@ class _ProductPageState extends State<ProductPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [Text(widget.product.name)],
+        title: Container(
+          width: double.infinity,
+          height: 40,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.shade300),
+          ),
+          child: TextField(
+            controller: _searchController,
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search, color: Colors.grey),
+              hintText: 'Search products...',
+              border: InputBorder.none,
+              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+            ),
+            onChanged: (value) {
+              // Implement search functionality
+            },
+            onSubmitted: (value) {
+              // Implement search submission
+            },
+          ),
         ),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.favorite_border),
+            tooltip: 'Add to favorites',
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.shopping_cart_outlined),
+            tooltip: 'View cart',
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -102,29 +137,35 @@ class _ProductPageState extends State<ProductPage> {
             const SizedBox(height: 10),
             Row(
               children: [
-                ElevatedButton(
+                OutlinedButton(
                   style: ButtonStyle(
                     backgroundColor: WidgetStateProperty.all(
-                      const Color.fromARGB(255, 136, 193, 125),
+                      Color.fromARGB(18, 56, 55, 55),
+                    ),
+                    overlayColor: WidgetStateProperty.all(
+                      Color.fromARGB(26, 0, 0, 0),
                     ),
                   ),
                   onPressed: _decrementQuantity,
                   child: Text(
                     "-",
-                    style: Theme.of(context).textTheme.bodyLarge,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: Text(
                     '$quantity',
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                 ),
-                ElevatedButton(
+                OutlinedButton(
                   style: ButtonStyle(
                     backgroundColor: WidgetStateProperty.all(
-                      const Color.fromARGB(255, 136, 193, 125),
+                      Color.fromARGB(18, 56, 55, 55),
+                    ),
+                    overlayColor: WidgetStateProperty.all(
+                      Color.fromARGB(26, 0, 0, 0),
                     ),
                   ),
                   onPressed: _incrementQuantity,
@@ -133,26 +174,35 @@ class _ProductPageState extends State<ProductPage> {
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton.icon(
-              onPressed: () {
-                // handle add to cart
-              },
-              icon: const Icon(Icons.shopping_cart),
-              label: Text(
-                "Add to Cart",
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              style: ElevatedButton.styleFrom(
-                iconColor: const Color.fromARGB(255, 0, 0, 0),
-                backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-                minimumSize: const Size(double.infinity, 50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Added to cart'),
+                          duration: Duration(milliseconds: 150),
+                        ),
+                      ); // handle add to cart
+                    },
+                    icon: const Icon(Icons.shopping_cart),
+                    label: Text(
+                      "Add to Cart",
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+
+                    style: OutlinedButton.styleFrom(
+                      overlayColor: const Color.fromARGB(26, 0, 0, 0),
+                      iconColor: const Color.fromARGB(255, 0, 0, 0),
+                      backgroundColor: const Color.fromARGB(18, 56, 55, 55),
+                      minimumSize: const Size(double.infinity, 50),
+
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ],
         ),
