@@ -4,6 +4,7 @@ import '../styles/app_styles.dart';
 import '../widgets/product_card.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cupertino_icons/cupertino_icons.dart';
+import 'package:scrollable_tab_view/scrollable_tab_view.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -14,12 +15,28 @@ class ProductPage extends StatefulWidget {
   _ProductPageState createState() => _ProductPageState();
 }
 
-class _ProductPageState extends State<ProductPage> {
+class _ProductPageState extends State<ProductPage>
+    with TickerProviderStateMixin {
   final CarouselSliderController _carouselSliderController =
       CarouselSliderController();
   int _currentCarouselIndex = 0;
   int quantity = 1;
   final TextEditingController _searchController = TextEditingController();
+  bool isFavorite = false;
+  late TabController controller;
+  @override
+  void initState() {
+    // Initialize the TabController with a length of 5 and a vsync provided by this class
+    controller = TabController(length: 5, vsync: this);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    // Dispose the TabController when the state is disposed to free up resources
+    controller.dispose();
+    super.dispose();
+  }
 
   void _incrementQuantity() => setState(() => quantity++);
   void _decrementQuantity() => setState(() {
@@ -33,30 +50,55 @@ class _ProductPageState extends State<ProductPage> {
           width: double.infinity,
           height: 40,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: const Color.fromARGB(255, 255, 255, 255),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.grey.shade300),
           ),
           child: TextField(
+            readOnly: true,
             controller: _searchController,
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search, color: Colors.grey),
               hintText: 'Search products...',
               border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+              contentPadding: const EdgeInsets.symmetric(vertical: 4),
             ),
-            onChanged: (value) {
-              // Implement search functionality
+
+            onTap: () {
+              showSearch(context: context, delegate: CustomSearchDelegate());
             },
-            onSubmitted: (value) {
+            /*onSubmitted: (value) {
               // Implement search submission
-            },
+            },*/
           ),
         ),
         actions: [
           IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.favorite_border),
+            onPressed: () {
+              setState(() {
+                isFavorite = !isFavorite;
+              });
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: isFavorite
+                      ? Text('Added to wishlist')
+                      : Text('Removed from wishlist'),
+                  duration: Duration(milliseconds: 280),
+                ),
+              );
+            },
+            icon: AnimatedSwitcher(
+              duration: Duration(milliseconds: 280),
+              transitionBuilder: (child, animation) =>
+                  ScaleTransition(scale: animation, child: child),
+              child: Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                key: ValueKey(isFavorite),
+                color: isFavorite
+                    ? const Color.fromARGB(255, 244, 67, 54)
+                    : const Color.fromARGB(255, 0, 0, 0),
+              ),
+            ),
             tooltip: 'Add to favorites',
           ),
           IconButton(
@@ -75,8 +117,8 @@ class _ProductPageState extends State<ProductPage> {
             CarouselSlider(
               carouselController: _carouselSliderController,
               options: CarouselOptions(
-                height: 300,
                 autoPlay: false,
+                aspectRatio: 16 / 9,
                 enlargeCenterPage: true,
                 enableInfiniteScroll: false,
                 onPageChanged: (index, reason) {
@@ -121,19 +163,19 @@ class _ProductPageState extends State<ProductPage> {
 
             const SizedBox(height: 20),
             Text(
+              'Rs. ${widget.product.price}',
+              style: Theme.of(context).textTheme.displayLarge,
+            ),
+            Text(
               widget.product.name,
               style: Theme.of(context).textTheme.displayMedium,
             ),
-            const SizedBox(height: 10),
+
             Text(
               widget.product.description,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            const SizedBox(height: 10),
-            Text(
-              'Rs.${widget.product.price}',
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
+
             const SizedBox(height: 10),
             Row(
               children: [
@@ -178,9 +220,9 @@ class _ProductPageState extends State<ProductPage> {
                   child: OutlinedButton.icon(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                           content: Text('Added to cart'),
-                          duration: Duration(milliseconds: 150),
+                          duration: Duration(milliseconds: 280),
                         ),
                       ); // handle add to cart
                     },
@@ -204,9 +246,102 @@ class _ProductPageState extends State<ProductPage> {
                 ),
               ],
             ),
+
+            ScrollableTabBar(
+              labelColor: Colors.black,
+              controller: controller,
+              tabs: const [
+                Tab(text: 'Description'),
+                Tab(text: 'Good until'),
+              ],
+            ),
+            ScrollableTabViewWithController(
+              controller: controller,
+              children: [
+                Text(widget.product.detailedDescription),
+                Text(
+                  'The product expires on ${widget.product.expiresOn.toString()}',
+                ),
+              ],
+            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class CustomSearchDelegate extends SearchDelegate {
+  final List<String> data = [
+    'Tulip',
+    'Daisy',
+    'Jasmine',
+    'Sunflower',
+    'Lily',
+    'Rose',
+  ];
+
+  @override
+  List<Widget>? buildActions(BuildContext context) {
+    return [
+      if (query.isNotEmpty)
+        IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: () {
+            query = '';
+          },
+        ),
+    ];
+  }
+
+  @override
+  Widget? buildLeading(BuildContext context) {
+    return IconButton(
+      icon: const Icon(Icons.arrow_back),
+      onPressed: () {
+        close(context, null); // Close search
+      },
+    );
+  }
+
+  @override
+  Widget buildResults(BuildContext context) {
+    final results = data
+        .where((element) => element.toLowerCase().contains(query.toLowerCase()))
+        .toList();
+
+    return ListView.builder(
+      itemCount: results.length,
+      itemBuilder: (context, index) {
+        return ListTile(
+          title: Text(results[index]),
+          onTap: () {
+            close(context, results[index]); // Return selected result
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget buildSuggestions(BuildContext context) {
+    final suggestions = data
+        .where(
+          (element) => element.toLowerCase().startsWith(query.toLowerCase()),
+        )
+        .toList();
+
+    return ListView.builder(
+      itemCount: suggestions.length,
+      itemBuilder: (context, index) {
+        return ListTile(
+          title: Text(suggestions[index]),
+          onTap: () {
+            query = suggestions[index];
+            showResults(context);
+          },
+        );
+      },
     );
   }
 }
