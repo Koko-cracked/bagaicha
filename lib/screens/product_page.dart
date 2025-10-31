@@ -5,6 +5,7 @@ import '../widgets/product_card.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cupertino_icons/cupertino_icons.dart';
 import 'package:scrollable_tab_view/scrollable_tab_view.dart';
+import '../widgets/star_rating.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -26,8 +27,8 @@ class _ProductPageState extends State<ProductPage>
   late TabController controller;
   @override
   void initState() {
-    // Initialize the TabController with a length of 5 and a vsync provided by this class
-    controller = TabController(length: 5, vsync: this);
+    // Initialize the TabController with a length of 2 and a vsync provided by this class
+    controller = TabController(length: 2, vsync: this);
     super.initState();
   }
 
@@ -246,7 +247,7 @@ class _ProductPageState extends State<ProductPage>
                 ),
               ],
             ),
-
+            const SizedBox(height: 5),
             ScrollableTabBar(
               labelColor: Colors.black,
               controller: controller,
@@ -264,6 +265,10 @@ class _ProductPageState extends State<ProductPage>
                 ),
               ],
             ),
+            const SizedBox(height: 5),
+            const Text('Ratings & Reviews', style: AppStyles.titleMedium),
+            const SizedBox(height: 10),
+            StarRating(widget: widget),
           ],
         ),
       ),

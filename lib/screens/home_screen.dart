@@ -46,7 +46,7 @@ class HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Now Trending', style: AppStyles.titleMedium),
+              const Text('Now on Trending', style: AppStyles.titleMedium),
               AppStyles.sectionSpacing,
               CarouselSlider(
                 carouselController: _carouselSliderController,

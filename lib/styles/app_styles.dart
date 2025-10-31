@@ -42,6 +42,12 @@ class AppStyles {
     fontWeight: FontWeight.w500,
     color: textColor,
   );
+  static const bodyExtraLarge = TextStyle(
+    fontSize: 64,
+    fontWeight: FontWeight.bold,
+    color: textColor,
+    height: 1.3,
+  );
 
   static const bodyLarge = TextStyle(
     fontSize: 16,
