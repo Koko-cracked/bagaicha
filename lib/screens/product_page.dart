@@ -3,9 +3,9 @@ import '../models/product.dart';
 import '../styles/app_styles.dart';
 import '../widgets/product_card.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cupertino_icons/cupertino_icons.dart';
 import 'package:scrollable_tab_view/scrollable_tab_view.dart';
 import '../widgets/star_rating.dart';
+import '../widgets/search_tab.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -39,6 +39,15 @@ class _ProductPageState extends State<ProductPage>
     super.dispose();
   }
 
+  double getAverageRating() {
+    if (widget.product.reviews.isEmpty) return 0;
+    double total = widget.product.reviews.fold(
+      0,
+      (sum, review) => sum + review.rating,
+    );
+    return total / widget.product.reviews.length;
+  }
+
   void _incrementQuantity() => setState(() => quantity++);
   void _decrementQuantity() => setState(() {
     if (quantity > 1) quantity--;
@@ -65,8 +74,12 @@ class _ProductPageState extends State<ProductPage>
               contentPadding: const EdgeInsets.symmetric(vertical: 4),
             ),
 
-            onTap: () {
-              showSearch(context: context, delegate: CustomSearchDelegate());
+            onTap: () async {
+              await showSearch(
+                context: context,
+                delegate: CustomSearchDelegate(),
+              );
+              if (!mounted) return;
             },
             /*onSubmitted: (value) {
               // Implement search submission
@@ -76,9 +89,11 @@ class _ProductPageState extends State<ProductPage>
         actions: [
           IconButton(
             onPressed: () {
+              if (!mounted) return;
               setState(() {
                 isFavorite = !isFavorite;
               });
+              if (!mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: isFavorite
@@ -220,6 +235,7 @@ class _ProductPageState extends State<ProductPage>
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () {
+                      if (!mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('Added to cart'),
@@ -265,88 +281,13 @@ class _ProductPageState extends State<ProductPage>
                 ),
               ],
             ),
-            const SizedBox(height: 5),
+
             const Text('Ratings & Reviews', style: AppStyles.titleMedium),
-            const SizedBox(height: 10),
             StarRating(widget: widget),
+            ReviewList(widget: widget),
           ],
         ),
       ),
-    );
-  }
-}
-
-class CustomSearchDelegate extends SearchDelegate {
-  final List<String> data = [
-    'Tulip',
-    'Daisy',
-    'Jasmine',
-    'Sunflower',
-    'Lily',
-    'Rose',
-  ];
-
-  @override
-  List<Widget>? buildActions(BuildContext context) {
-    return [
-      if (query.isNotEmpty)
-        IconButton(
-          icon: const Icon(Icons.clear),
-          onPressed: () {
-            query = '';
-          },
-        ),
-    ];
-  }
-
-  @override
-  Widget? buildLeading(BuildContext context) {
-    return IconButton(
-      icon: const Icon(Icons.arrow_back),
-      onPressed: () {
-        close(context, null); // Close search
-      },
-    );
-  }
-
-  @override
-  Widget buildResults(BuildContext context) {
-    final results = data
-        .where((element) => element.toLowerCase().contains(query.toLowerCase()))
-        .toList();
-
-    return ListView.builder(
-      itemCount: results.length,
-      itemBuilder: (context, index) {
-        return ListTile(
-          title: Text(results[index]),
-          onTap: () {
-            close(context, results[index]); // Return selected result
-          },
-        );
-      },
-    );
-  }
-
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    final suggestions = data
-        .where(
-          (element) => element.toLowerCase().startsWith(query.toLowerCase()),
-        )
-        .toList();
-
-    return ListView.builder(
-      itemCount: suggestions.length,
-      itemBuilder: (context, index) {
-        return ListTile(
-          title: Text(suggestions[index]),
-          onTap: () {
-            query = suggestions[index];
-            showResults(context);
-          },
-        );
-      },
     );
   }
 }

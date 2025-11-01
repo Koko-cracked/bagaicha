@@ -54,13 +54,14 @@ final List<Product> festiveProducts = [
     ],
     category: 'Festive',
     detailedDescription:
-        'This Dashain Jamara Set includes fresh barley grass, perfect for your Dashain celebrations. Grown with care, these jamaras are vibrant and healthy, symbolizing prosperity and good fortune for the coming year. Each set is hand-tied and ready for your traditional rituals.',
+        'This Dashain Jamara Set includes fresh barley grass, perfect for your Dashain celebrations. Grown with care, these jamaras are vibrant and healthy, symbolizing prosperity and good fortune for the coming year. Each set is hand-tied and ready for your traditional rituals. Celebrate Dashain with authenticity and freshness!. Long-lasting and easy to maintain, our jamaras will keep your celebrations lively and colorful.',
     expiresOn: DateTime.now().add(const Duration(days: 30)),
     reviews: [
       Review(
         reviewerName: 'Sita Sharma',
         rating: 4.8,
-        comment: 'The jamara was fresh and beautiful! Made my Dashain special.',
+        comment:
+            'The jamara was fresh and beautiful! Made my Dashain special. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus imperdiet, nulla et dictum interdum, nisi lorem egestas odio, vitae scelerisque enim ligula venenatis dolor. Maecenas nisl est, ultrices nec congue eget, auctor vitae massa.',
         date: DateTime(2024, 9, 10),
       ),
       Review(

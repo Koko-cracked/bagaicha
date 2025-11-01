@@ -1,8 +1,9 @@
 import 'package:bagaicha/styles/app_styles.dart';
 import 'package:bagaicha/screens/product_page.dart';
+import '../models/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:readmore/readmore.dart';
 
 class StarRating extends StatelessWidget {
   const StarRating({super.key, required this.widget});
@@ -18,18 +19,19 @@ class StarRating extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                widget.product.reviews[0].rating.toString(),
+                getAverageRating(widget.product.reviews).toStringAsFixed(1),
                 style: AppStyles.bodyExtraLarge,
               ),
               const SizedBox(height: 4),
               RatingBarIndicator(
-                rating: widget.product.reviews[0].rating,
+                rating: getAverageRating(widget.product.reviews),
                 itemBuilder: (context, index) =>
                     const Icon(Icons.star, color: AppStyles.primaryColor),
                 itemCount: 5,
                 itemSize: 22.0,
                 direction: Axis.horizontal,
               ),
+              Text(" (${widget.product.reviews.length} reviews)"),
             ],
           ),
         ),
@@ -144,4 +146,99 @@ class StarRating extends StatelessWidget {
       ],
     );
   }
+}
+
+class ReviewList extends StatelessWidget {
+  const ReviewList({super.key, required this.widget});
+
+  final ProductPage widget;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Show average rating
+
+        // Review list
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: widget.product.reviews.length,
+          itemBuilder: (context, index) {
+            final review = widget.product.reviews[index];
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade100,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          review.reviewerName,
+                          style: AppStyles.bodyMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          "${review.date.day}/${review.date.month}/${review.date.year}",
+                          style: AppStyles.bodyMedium.copyWith(
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    RatingBarIndicator(
+                      rating: review.rating,
+                      itemBuilder: (context, index) =>
+                          const Icon(Icons.star, color: AppStyles.primaryColor),
+                      itemCount: 5,
+                      itemSize: 18.0,
+                      direction: Axis.horizontal,
+                    ),
+
+                    const SizedBox(height: 8),
+                    ReadMoreText(
+                      review.comment,
+                      trimLines: 2,
+                      trimMode: TrimMode.Line,
+                      trimCollapsedText: '...Read more',
+                      trimExpandedText: ' Show less',
+                      moreStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppStyles.primaryColor,
+                      ),
+                      lessStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppStyles.primaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+double getAverageRating(List<Review> reviews) {
+  if (reviews.isEmpty) return 0.0;
+  double total = 0.0;
+  for (var review in reviews) {
+    total += review.rating;
+  }
+  return total / reviews.length;
 }
