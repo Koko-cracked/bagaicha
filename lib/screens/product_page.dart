@@ -6,6 +6,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:scrollable_tab_view/scrollable_tab_view.dart';
 import '../widgets/star_rating.dart';
 import '../widgets/search_tab.dart';
+import '../widgets/addtocart_buynow.dart';
+import '../widgets/favourite_button.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -36,6 +38,8 @@ class _ProductPageState extends State<ProductPage>
   void dispose() {
     // Dispose the TabController when the state is disposed to free up resources
     controller.dispose();
+    _searchController.dispose();
+
     super.dispose();
   }
 
@@ -54,69 +58,21 @@ class _ProductPageState extends State<ProductPage>
   });
   @override
   Widget build(BuildContext context) {
+    final suggestedProducts = [
+      festiveProducts,
+      saleProducts,
+    ].expand((x) => x).where((p) => p.name != widget.product.name).toList();
     return Scaffold(
+      bottomNavigationBar: addToCard_buyNow_button(
+        mounted: mounted,
+        widget: widget,
+        isFavorite: isFavorite,
+      ),
       appBar: AppBar(
-        title: Container(
-          width: double.infinity,
-          height: 40,
-          decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 255, 255, 255),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey.shade300),
-          ),
-          child: TextField(
-            readOnly: true,
-            controller: _searchController,
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search, color: Colors.grey),
-              hintText: 'Search products...',
-              border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(vertical: 4),
-            ),
-
-            onTap: () async {
-              await showSearch(
-                context: context,
-                delegate: CustomSearchDelegate(),
-              );
-              if (!mounted) return;
-            },
-            /*onSubmitted: (value) {
-              // Implement search submission
-            },*/
-          ),
-        ),
+        title: SearchTab(searchController: _searchController, mounted: mounted),
         actions: [
-          IconButton(
-            onPressed: () {
-              if (!mounted) return;
-              setState(() {
-                isFavorite = !isFavorite;
-              });
-              if (!mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: isFavorite
-                      ? Text('Added to wishlist')
-                      : Text('Removed from wishlist'),
-                  duration: Duration(milliseconds: 280),
-                ),
-              );
-            },
-            icon: AnimatedSwitcher(
-              duration: Duration(milliseconds: 280),
-              transitionBuilder: (child, animation) =>
-                  ScaleTransition(scale: animation, child: child),
-              child: Icon(
-                isFavorite ? Icons.favorite : Icons.favorite_border,
-                key: ValueKey(isFavorite),
-                color: isFavorite
-                    ? const Color.fromARGB(255, 244, 67, 54)
-                    : const Color.fromARGB(255, 0, 0, 0),
-              ),
-            ),
-            tooltip: 'Add to favorites',
-          ),
+          FavoriteButton(isFavorite: isFavorite, mounted: mounted),
+
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.shopping_cart_outlined),
@@ -285,6 +241,31 @@ class _ProductPageState extends State<ProductPage>
             const Text('Ratings & Reviews', style: AppStyles.titleMedium),
             StarRating(widget: widget),
             ReviewList(widget: widget),
+            SizedBox(
+              height: 280,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: suggestedProducts.length,
+                itemBuilder: (context, index) {
+                  final product = suggestedProducts[index];
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ProductPage(product: product),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      width: 160,
+                      margin: const EdgeInsets.only(right: 12),
+                      child: ProductCard(product: product),
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),

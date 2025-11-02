@@ -1,5 +1,47 @@
 import 'package:flutter/material.dart';
 
+class SearchTab extends StatelessWidget {
+  const SearchTab({
+    super.key,
+    required TextEditingController searchController,
+    required this.mounted,
+  }) : _searchController = searchController;
+
+  final TextEditingController _searchController;
+  final bool mounted;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: 40,
+      decoration: BoxDecoration(
+        color: const Color.fromARGB(255, 255, 255, 255),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: TextField(
+        readOnly: true,
+        controller: _searchController,
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search, color: Colors.grey),
+          hintText: 'Search products...',
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(vertical: 4),
+        ),
+
+        onTap: () async {
+          await showSearch(context: context, delegate: CustomSearchDelegate());
+          if (!mounted) return;
+        },
+        /*onSubmitted: (value) {
+          // Implement search submission
+        },*/
+      ),
+    );
+  }
+}
+
 class CustomSearchDelegate extends SearchDelegate {
   final List<String> data = [
     'Tulip',
