@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
-import 'account_screen.dart';
-import 'wishlist_screen.dart';
-import 'order_screen.dart';
-import 'package:bagaicha/models/carousel_images.dart';
+import '../screens/home_screen/home_screen.dart';
+import '../../personalization/screens/user_profile/account_screen.dart';
+import '../../store/screens/wishlist_screen/wishlist_screen.dart';
+import '../screens/order_screen/order_screen.dart';
+import '../models/carousel_images.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

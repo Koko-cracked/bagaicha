@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../screens/product_page.dart';
-import '../widgets/favourite_button.dart';
+import '../product_page.dart';
+import '../../../../../common/widgets/favourite_button.dart';
 
 class addToCard_buyNow_button extends StatelessWidget {
   const addToCard_buyNow_button({

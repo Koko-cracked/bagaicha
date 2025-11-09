@@ -1,9 +1,10 @@
 import 'package:bagaicha/styles/app_styles.dart';
-import 'package:bagaicha/screens/product_page.dart';
-import '../models/product.dart';
+import '../product_page.dart';
+import '../../../models/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:readmore/readmore.dart';
+import '../../../../../../utils/constants/color.dart';
 
 class StarRating extends StatelessWidget {
   const StarRating({super.key, required this.widget});
@@ -199,7 +200,7 @@ class ReviewList extends StatelessWidget {
                     RatingBarIndicator(
                       rating: review.rating,
                       itemBuilder: (context, index) =>
-                          const Icon(Icons.star, color: AppStyles.primaryColor),
+                          const Icon(Icons.star, color: KColor.primary),
                       itemCount: 5,
                       itemSize: 18.0,
                       direction: Axis.horizontal,

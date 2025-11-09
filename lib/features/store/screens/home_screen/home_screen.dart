@@ -1,11 +1,11 @@
-import 'package:bagaicha/models/carousel_images.dart';
+import '../../models/carousel_images.dart';
 import 'package:flutter/material.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import '../styles/app_styles.dart';
-import '../models/product.dart';
-import '../widgets/product_card.dart';
-import 'product_page.dart';
-import '../widgets/search_tab.dart';
+import '../../../../utils/constants/sizes.dart';
+import '../../models/product.dart';
+import '../../../../common/widgets/product_card.dart';
+import '../product_page/product_page.dart';
+import '../../../../common/widgets/search_tab.dart';
+import '../../../../common/widgets/carousel_indicator.dart';
 
 class HomeScreen extends StatefulWidget {
   final CarouselImages carouselImages;
@@ -23,18 +23,20 @@ class HomeScreen extends StatefulWidget {
 }
 
 class HomeScreenState extends State<HomeScreen> {
-  final CarouselSliderController _carouselSliderController =
-      CarouselSliderController();
-  int _currentCarouselIndex = 0;
   @override
   Widget build(BuildContext context) {
-    final images = CarouselImages.image;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home Screen'),
+        title: Text(
+          'Koseli',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
+            style: IconButton.styleFrom(
+              foregroundColor: Theme.of(context).iconTheme.color,
+            ),
             onPressed: () {
               showSearch(context: context, delegate: CustomSearchDelegate());
             },
@@ -47,60 +49,18 @@ class HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Now on Trending', style: AppStyles.titleMedium),
-              AppStyles.sectionSpacing,
-              CarouselSlider(
-                carouselController: _carouselSliderController,
-                options: CarouselOptions(
-                  height: 250,
-                  autoPlay: true,
-                  aspectRatio: 16 / 9,
-                  enlargeCenterPage: true,
-                  enableInfiniteScroll: false,
-                  reverse: false,
-                  autoPlayInterval: const Duration(seconds: 2),
-                  onPageChanged: (index, reason) {
-                    setState(() {
-                      _currentCarouselIndex = index;
-                    });
-                  },
-                ),
-                items: CarouselImages.image.map((image) {
-                  return ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(image, fit: BoxFit.cover, width: 1000),
-                  );
-                }).toList(),
+              Text(
+                'Now on Trending',
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-              SizedBox(height: 12), // Space between carousel and indicators
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: images.asMap().entries.map((entry) {
-                  final idx = entry.key;
-                  final bool isActive = _currentCarouselIndex == idx;
-                  return GestureDetector(
-                    onTap: () => _carouselSliderController.animateToPage(
-                      idx,
-                    ), // ✅ Works now!
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: isActive ? 12 : 8,
-                      height: isActive ? 12 : 8,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: isActive
-                            ? Theme.of(context).primaryColor
-                            // ignore: deprecated_member_use
-                            : Colors.grey.withOpacity(0.5),
-                      ),
-                    ),
-                  );
-                }).toList(),
+              SizedBox(height: KSizes.lg),
+              KCarousel(images: CarouselImages.image),
+              SizedBox(height: KSizes.lg),
+              Text(
+                'Festive Specials',
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-              AppStyles.sectionSpacing,
-              const Text('Festive Specials', style: AppStyles.titleMedium),
-              AppStyles.itemSpacing,
+              SizedBox(height: KSizes.md), //space between items
               SizedBox(
                 height: 300,
                 child: ListView.builder(
@@ -129,8 +89,8 @@ class HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ),
-              AppStyles.sectionSpacing,
-              const Text('On Sale', style: AppStyles.titleMedium),
+              SizedBox(height: KSizes.lg),
+              Text('On Sale', style: Theme.of(context).textTheme.titleLarge),
               GridView.builder(
                 itemCount: saleProducts.length,
                 shrinkWrap: true,

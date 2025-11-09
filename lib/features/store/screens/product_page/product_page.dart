@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import '../models/product.dart';
-import '../styles/app_styles.dart';
-import '../widgets/product_card.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:scrollable_tab_view/scrollable_tab_view.dart';
-import '../widgets/star_rating.dart';
-import '../widgets/search_tab.dart';
-import '../widgets/addtocart_buynow.dart';
-import '../widgets/favourite_button.dart';
+import '../../models/product.dart';
+import '../../../../common/widgets/product_card.dart';
+import 'widgets/star_rating.dart';
+import '../../../../common/widgets/search_tab.dart';
+import 'widgets/addtocart_buynow.dart';
+import '../../../../common/widgets/favourite_button.dart';
+import '../../../../utils/constants/sizes.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -82,7 +82,7 @@ class _ProductPageState extends State<ProductPage>
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(KSizes.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -101,7 +101,7 @@ class _ProductPageState extends State<ProductPage>
               ),
               items: widget.product.imageUrl.map((image) {
                 return ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(KSizes.borderRadiusLg),
                   child: Image.asset(image, fit: BoxFit.cover, width: 1500),
                 );
               }).toList(),
@@ -133,14 +133,14 @@ class _ProductPageState extends State<ProductPage>
               }).toList(),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: KSizes.lg),
             Text(
               'Rs. ${widget.product.price}',
-              style: Theme.of(context).textTheme.displayLarge,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
             Text(
               widget.product.name,
-              style: Theme.of(context).textTheme.displayMedium,
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
 
             Text(
@@ -238,7 +238,10 @@ class _ProductPageState extends State<ProductPage>
               ],
             ),
 
-            const Text('Ratings & Reviews', style: AppStyles.titleMedium),
+            Text(
+              'Ratings & Reviews',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             StarRating(widget: widget),
             ReviewList(widget: widget),
             SizedBox(
