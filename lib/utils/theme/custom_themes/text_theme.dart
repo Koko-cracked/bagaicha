@@ -3,6 +3,11 @@ import 'package:flutter/material.dart';
 class AppTextTheme {
   AppTextTheme._();
   static TextTheme lightTextTheme = TextTheme(
+    displayLarge: TextStyle().copyWith(
+      fontSize: 64.0,
+      fontWeight: FontWeight.bold,
+      color: Colors.black,
+    ),
     headlineLarge: TextStyle().copyWith(
       fontSize: 26.0,
       fontWeight: FontWeight.bold,

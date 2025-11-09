@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/constants/color.dart';
+
 class FavoriteButton extends StatefulWidget {
   final bool isFavorite;
   final bool mounted;
@@ -25,6 +27,7 @@ class _FavoriteButtonState extends State<FavoriteButton> {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return IconButton(
       onPressed: () {
         if (!mounted) return;
@@ -49,8 +52,8 @@ class _FavoriteButtonState extends State<FavoriteButton> {
           isFavorite ? Icons.favorite : Icons.favorite_border,
           key: ValueKey(isFavorite),
           color: isFavorite
-              ? const Color.fromARGB(255, 233, 30, 99)
-              : const Color.fromARGB(255, 0, 0, 0),
+              ? KColor.primary
+              : (dark ? KColor.white : KColor.black),
         ),
       ),
       tooltip: 'Add to favorites',

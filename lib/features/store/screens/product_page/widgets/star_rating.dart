@@ -1,4 +1,6 @@
 import 'package:bagaicha/styles/app_styles.dart';
+import 'package:bagaicha/utils/device/device_utility.dart';
+import 'package:bagaicha/utils/theme/custom_themes/text_theme.dart';
 import '../product_page.dart';
 import '../../../models/product.dart';
 import 'package:flutter/material.dart';
@@ -21,13 +23,13 @@ class StarRating extends StatelessWidget {
             children: [
               Text(
                 getAverageRating(widget.product.reviews).toStringAsFixed(1),
-                style: AppStyles.bodyExtraLarge,
+                style: Theme.of(context).textTheme.displayLarge,
               ),
               const SizedBox(height: 4),
               RatingBarIndicator(
                 rating: getAverageRating(widget.product.reviews),
                 itemBuilder: (context, index) =>
-                    const Icon(Icons.star, color: AppStyles.primaryColor),
+                    const Icon(Icons.star, color: KColor.primary),
                 itemCount: 5,
                 itemSize: 22.0,
                 direction: Axis.horizontal,
@@ -43,17 +45,17 @@ class StarRating extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text('5', style: AppStyles.bodyMedium),
+                  Text('5', style: Theme.of(context).textTheme.bodyMedium),
                   SizedBox(width: 4),
                   Expanded(
                     child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.7,
+                      width: DeviceUtility.screenWidth(context) * 0.7,
                       child: LinearProgressIndicator(
                         value: 0.88,
                         minHeight: 10,
                         backgroundColor: Colors.grey.shade300,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          AppStyles.primaryColor,
+                          KColor.primary,
                         ),
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -63,17 +65,17 @@ class StarRating extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Text('4', style: AppStyles.bodyMedium),
+                  Text('4', style: Theme.of(context).textTheme.bodyMedium),
                   SizedBox(width: 4),
                   Expanded(
                     child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.7,
+                      width: DeviceUtility.screenWidth(context) * 0.7,
                       child: LinearProgressIndicator(
                         value: 0.67,
                         minHeight: 10,
                         backgroundColor: Colors.grey.shade300,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          AppStyles.primaryColor,
+                          KColor.primary,
                         ),
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -83,17 +85,17 @@ class StarRating extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Text('3', style: AppStyles.bodyMedium),
+                  Text('3', style: Theme.of(context).textTheme.bodyMedium),
                   SizedBox(width: 4),
                   Expanded(
                     child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.7,
+                      width: DeviceUtility.screenWidth(context) * 0.7,
                       child: LinearProgressIndicator(
                         value: 0.3,
                         minHeight: 10,
                         backgroundColor: Colors.grey.shade300,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          AppStyles.primaryColor,
+                          KColor.primary,
                         ),
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -103,17 +105,17 @@ class StarRating extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Text('2', style: AppStyles.bodyMedium),
+                  Text('2', style: Theme.of(context).textTheme.bodyMedium),
                   SizedBox(width: 4),
                   Expanded(
                     child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.7,
+                      width: DeviceUtility.screenWidth(context) * 0.7,
                       child: LinearProgressIndicator(
                         value: 0.18,
                         minHeight: 10,
                         backgroundColor: Colors.grey.shade300,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          AppStyles.primaryColor,
+                          KColor.primary,
                         ),
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -123,17 +125,17 @@ class StarRating extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Text('1', style: AppStyles.bodyMedium),
+                  Text('1', style: Theme.of(context).textTheme.bodyMedium),
                   SizedBox(width: 4),
                   Expanded(
                     child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.7,
+                      width: DeviceUtility.screenWidth(context) * 0.7,
                       child: LinearProgressIndicator(
                         value: 0.1,
                         minHeight: 10,
                         backgroundColor: Colors.grey.shade300,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          AppStyles.primaryColor,
+                          KColor.primary,
                         ),
                         borderRadius: BorderRadius.circular(5),
                       ),
@@ -156,6 +158,7 @@ class ReviewList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -173,8 +176,11 @@ class ReviewList extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade100,
+                  color: dark ? KColor.backgroundDark : KColor.backgroundLight,
                   borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: dark ? KColor.borderDark : KColor.borderLight,
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,15 +190,11 @@ class ReviewList extends StatelessWidget {
                       children: [
                         Text(
                           review.reviewerName,
-                          style: AppStyles.bodyMedium.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         Text(
                           "${review.date.day}/${review.date.month}/${review.date.year}",
-                          style: AppStyles.bodyMedium.copyWith(
-                            color: Colors.grey,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ],
                     ),
@@ -213,11 +215,7 @@ class ReviewList extends StatelessWidget {
                       trimMode: TrimMode.Line,
                       trimCollapsedText: '...Read more',
                       trimExpandedText: ' Show less',
-                      moreStyle: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: AppStyles.primaryColor,
-                      ),
+                      moreStyle: Theme.of(context).textTheme.bodyMedium,
                       lessStyle: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,

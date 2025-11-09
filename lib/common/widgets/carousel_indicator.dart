@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import '../../utils/constants/sizes.dart';
+import '../../../../utils/constants/color.dart';
 
 class KCarousel extends StatefulWidget {
   final List<String> images; // asset path or network urls
@@ -61,7 +62,7 @@ class _KCarouselState extends State<KCarousel> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: isActive
-                      ? Theme.of(context).primaryColor
+                      ? KColor.primary
                       : Colors.grey.withOpacity(0.5),
                 ),
               ),

@@ -1,5 +1,5 @@
+import 'package:bagaicha/common/widgets/carousel_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:scrollable_tab_view/scrollable_tab_view.dart';
 import '../../models/product.dart';
 import '../../../../common/widgets/product_card.dart';
@@ -8,6 +8,7 @@ import '../../../../common/widgets/search_tab.dart';
 import 'widgets/addtocart_buynow.dart';
 import '../../../../common/widgets/favourite_button.dart';
 import '../../../../utils/constants/sizes.dart';
+import '../../../../utils/constants/color.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
@@ -20,9 +21,6 @@ class ProductPage extends StatefulWidget {
 
 class _ProductPageState extends State<ProductPage>
     with TickerProviderStateMixin {
-  final CarouselSliderController _carouselSliderController =
-      CarouselSliderController();
-  int _currentCarouselIndex = 0;
   int quantity = 1;
   final TextEditingController _searchController = TextEditingController();
   bool isFavorite = false;
@@ -58,6 +56,7 @@ class _ProductPageState extends State<ProductPage>
   });
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final suggestedProducts = [
       festiveProducts,
       saleProducts,
@@ -86,78 +85,37 @@ class _ProductPageState extends State<ProductPage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CarouselSlider(
-              carouselController: _carouselSliderController,
-              options: CarouselOptions(
-                autoPlay: false,
-                aspectRatio: 16 / 9,
-                enlargeCenterPage: true,
-                enableInfiniteScroll: false,
-                onPageChanged: (index, reason) {
-                  setState(() {
-                    _currentCarouselIndex = index;
-                  });
-                },
-              ),
-              items: widget.product.imageUrl.map((image) {
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(KSizes.borderRadiusLg),
-                  child: Image.asset(image, fit: BoxFit.cover, width: 1500),
-                );
-              }).toList(),
-            ),
-            SizedBox(height: 12), // Space between carousel and indicators
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: widget.product.imageUrl.asMap().entries.map((entry) {
-                final idx = entry.key;
-                final bool isActive = _currentCarouselIndex == idx;
-                return GestureDetector(
-                  onTap: () => _carouselSliderController.animateToPage(
-                    idx,
-                  ), // ✅ Works now!
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: isActive ? 12 : 8,
-                    height: isActive ? 12 : 8,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: isActive
-                          ? Theme.of(context).primaryColor
-                          // ignore: deprecated_member_use
-                          : Colors.grey.withOpacity(0.5),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
+            KCarousel(images: widget.product.imageUrl),
 
             const SizedBox(height: KSizes.lg),
             Text(
               'Rs. ${widget.product.price}',
-              style: Theme.of(context).textTheme.bodyLarge,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
             Text(
               widget.product.name,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
 
             Text(
               widget.product.description,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
 
             const SizedBox(height: 10),
             Row(
               children: [
                 OutlinedButton(
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(
-                      Color.fromARGB(18, 56, 55, 55),
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: KColor.lightGray,
+                    side: BorderSide(
+                      width: 0.3,
+                      color: dark
+                          ? KColor.backgroundLight
+                          : KColor.backgroundDark,
                     ),
-                    overlayColor: WidgetStateProperty.all(
-                      Color.fromARGB(26, 0, 0, 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: _decrementQuantity,
@@ -174,12 +132,16 @@ class _ProductPageState extends State<ProductPage>
                   ),
                 ),
                 OutlinedButton(
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(
-                      Color.fromARGB(18, 56, 55, 55),
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: KColor.lightGray,
+                    side: BorderSide(
+                      width: 0.3,
+                      color: dark
+                          ? KColor.backgroundLight
+                          : KColor.backgroundDark,
                     ),
-                    overlayColor: WidgetStateProperty.all(
-                      Color.fromARGB(26, 0, 0, 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: _incrementQuantity,
@@ -188,6 +150,7 @@ class _ProductPageState extends State<ProductPage>
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                 ),
+                SizedBox(width: 5),
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () {
@@ -199,18 +162,27 @@ class _ProductPageState extends State<ProductPage>
                         ),
                       ); // handle add to cart
                     },
-                    icon: const Icon(Icons.shopping_cart),
+
+                    icon: Icon(
+                      Icons.shopping_cart,
+                      color: dark
+                          ? KColor.backgroundLight
+                          : KColor.backgroundDark,
+                    ),
                     label: Text(
                       "Add to Cart",
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),
 
                     style: OutlinedButton.styleFrom(
-                      overlayColor: const Color.fromARGB(26, 0, 0, 0),
-                      iconColor: const Color.fromARGB(255, 0, 0, 0),
                       backgroundColor: const Color.fromARGB(18, 56, 55, 55),
                       minimumSize: const Size(double.infinity, 50),
-
+                      side: BorderSide(
+                        width: 0.3,
+                        color: dark
+                            ? KColor.backgroundLight
+                            : KColor.backgroundDark,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -221,10 +193,10 @@ class _ProductPageState extends State<ProductPage>
             ),
             const SizedBox(height: 5),
             ScrollableTabBar(
-              labelColor: Colors.black,
+              labelColor: dark ? KColor.textWhite : KColor.textPrimary,
               controller: controller,
               tabs: const [
-                Tab(text: 'Description'),
+                Tab(text: ('Description')),
                 Tab(text: 'Good until'),
               ],
             ),
