@@ -1,6 +1,4 @@
-import 'package:bagaicha/styles/app_styles.dart';
 import 'package:bagaicha/utils/device/device_utility.dart';
-import 'package:bagaicha/utils/theme/custom_themes/text_theme.dart';
 import '../product_page.dart';
 import '../../../models/product.dart';
 import 'package:flutter/material.dart';
@@ -215,11 +213,15 @@ class ReviewList extends StatelessWidget {
                       trimMode: TrimMode.Line,
                       trimCollapsedText: '...Read more',
                       trimExpandedText: ' Show less',
-                      moreStyle: Theme.of(context).textTheme.bodyMedium,
+                      moreStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: KColor.primary,
+                      ),
                       lessStyle: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: AppStyles.primaryColor,
+                        color: KColor.primary,
                       ),
                     ),
                   ],
