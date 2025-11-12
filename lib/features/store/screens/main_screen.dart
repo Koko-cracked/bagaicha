@@ -17,11 +17,7 @@ class _MainScreenState extends State<MainScreen> {
 
   // List of all your screens
   final List<Widget> _screens = [
-    HomeScreen(
-      carouselImages: CarouselImages(),
-      festiveProducts: [],
-      saleProducts: [],
-    ), // Your existing home screen
+    HomeScreen(carouselImages: CarouselImages()), // Your existing home screen
     AccountScreen(), // We'll create this
     WishlistScreen(), // We'll create this
     OrderScreen(), // We'll create this

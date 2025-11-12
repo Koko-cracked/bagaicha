@@ -7,11 +7,9 @@ class addToCard_buyNow_button extends StatelessWidget {
   const addToCard_buyNow_button({
     super.key,
     required this.isFavorite,
-    required this.mounted,
     required this.widget,
   });
   final bool isFavorite;
-  final bool mounted;
   final ProductPage widget;
 
   @override
@@ -22,7 +20,7 @@ class addToCard_buyNow_button extends StatelessWidget {
           flex: 3,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
-            child: FavoriteButton(isFavorite: isFavorite, mounted: mounted),
+            child: FavoriteButton(isFavorite: isFavorite),
           ),
         ),
         Expanded(
@@ -31,7 +29,6 @@ class addToCard_buyNow_button extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: OutlinedButton(
               onPressed: () {
-                if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('Added ${widget.product.name} to cart'),
@@ -65,7 +62,6 @@ class addToCard_buyNow_button extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: ElevatedButton(
               onPressed: () {
-                if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text('Proceeding to buy ${widget.product.name}'),

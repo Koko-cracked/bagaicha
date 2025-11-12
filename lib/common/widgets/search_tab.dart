@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 
 class SearchTab extends StatelessWidget {
-  const SearchTab({
-    super.key,
-    required TextEditingController searchController,
-    required this.mounted,
-  }) : _searchController = searchController;
+  const SearchTab({super.key, required TextEditingController searchController})
+    : _searchController = searchController;
 
   final TextEditingController _searchController;
-  final bool mounted;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +28,6 @@ class SearchTab extends StatelessWidget {
 
         onTap: () async {
           await showSearch(context: context, delegate: CustomSearchDelegate());
-          if (!mounted) return;
         },
         /*onSubmitted: (value) {
           // Implement search submission

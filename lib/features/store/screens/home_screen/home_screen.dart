@@ -9,14 +9,7 @@ import '../../../../common/widgets/carousel_indicator.dart';
 
 class HomeScreen extends StatefulWidget {
   final CarouselImages carouselImages;
-  final List<Product> festiveProducts;
-  final List<Product> saleProducts;
-  const HomeScreen({
-    super.key,
-    required this.carouselImages,
-    required this.festiveProducts,
-    required this.saleProducts,
-  });
+  const HomeScreen({super.key, required this.carouselImages});
 
   @override
   HomeScreenState createState() => HomeScreenState();
@@ -61,65 +54,10 @@ class HomeScreenState extends State<HomeScreen> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               SizedBox(height: KSizes.md), //space between items
-              SizedBox(
-                height: 300,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: festiveProducts.length,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                ProductPage(product: festiveProducts[index]),
-                          ),
-                        ); // Navigate to product details
-                      },
-                      child: Container(
-                        width: 200,
-                        margin: const EdgeInsets.only(right: 12),
-                        child: ProductCard(
-                          product: festiveProducts[index],
-                          isGrid: false,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
+              ProductDetails(products: festiveProducts),
               SizedBox(height: KSizes.lg),
               Text('On Sale', style: Theme.of(context).textTheme.titleLarge),
-              GridView.builder(
-                itemCount: saleProducts.length,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                  childAspectRatio: 0.7,
-                ),
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              ProductPage(product: saleProducts[index]),
-                        ),
-                      );
-                    },
-
-                    child: ProductCard(
-                      product: saleProducts[index],
-                      isGrid: true,
-                    ),
-                  );
-                },
-              ),
+              VerticalProductCard(products: saleProducts),
             ],
           ),
         ),

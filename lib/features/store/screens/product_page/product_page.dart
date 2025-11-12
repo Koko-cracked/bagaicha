@@ -12,9 +12,7 @@ import '../../../../utils/constants/color.dart';
 
 class ProductPage extends StatefulWidget {
   final Product product; // take product as input
-
   const ProductPage({super.key, required this.product});
-
   @override
   _ProductPageState createState() => _ProductPageState();
 }
@@ -37,17 +35,7 @@ class _ProductPageState extends State<ProductPage>
     // Dispose the TabController when the state is disposed to free up resources
     controller.dispose();
     _searchController.dispose();
-
     super.dispose();
-  }
-
-  double getAverageRating() {
-    if (widget.product.reviews.isEmpty) return 0;
-    double total = widget.product.reviews.fold(
-      0,
-      (sum, review) => sum + review.rating,
-    );
-    return total / widget.product.reviews.length;
   }
 
   void _incrementQuantity() => setState(() => quantity++);
@@ -63,15 +51,13 @@ class _ProductPageState extends State<ProductPage>
     ].expand((x) => x).where((p) => p.name != widget.product.name).toList();
     return Scaffold(
       bottomNavigationBar: addToCard_buyNow_button(
-        mounted: mounted,
         widget: widget,
         isFavorite: isFavorite,
       ),
       appBar: AppBar(
-        title: SearchTab(searchController: _searchController, mounted: mounted),
+        title: SearchTab(searchController: _searchController),
         actions: [
-          FavoriteButton(isFavorite: isFavorite, mounted: mounted),
-
+          FavoriteButton(isFavorite: isFavorite),
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.shopping_cart_outlined),
@@ -86,7 +72,6 @@ class _ProductPageState extends State<ProductPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             KCarousel(images: widget.product.imageUrl),
-
             const SizedBox(height: KSizes.lg),
             Text(
               'Rs. ${widget.product.price}',
@@ -96,12 +81,10 @@ class _ProductPageState extends State<ProductPage>
               widget.product.name,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-
             Text(
               widget.product.description,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-
             const SizedBox(height: 10),
             Row(
               children: [
@@ -216,31 +199,7 @@ class _ProductPageState extends State<ProductPage>
             ),
             StarRating(widget: widget),
             ReviewList(widget: widget),
-            SizedBox(
-              height: 280,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: suggestedProducts.length,
-                itemBuilder: (context, index) {
-                  final product = suggestedProducts[index];
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ProductPage(product: product),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      width: 160,
-                      margin: const EdgeInsets.only(right: 12),
-                      child: ProductCard(product: product),
-                    ),
-                  );
-                },
-              ),
-            ),
+            ProductDetails(products: suggestedProducts),
           ],
         ),
       ),

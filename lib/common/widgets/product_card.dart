@@ -1,3 +1,4 @@
+import 'package:bagaicha/features/store/screens/product_page/product_page.dart';
 import 'package:flutter/material.dart';
 import '../../features/store/models/product.dart';
 
@@ -47,6 +48,76 @@ class ProductCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class ProductDetails extends StatelessWidget {
+  const ProductDetails({super.key, required this.products});
+
+  final List<Product> products;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 300,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          final product = products[index];
+          return GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ProductPage(product: product),
+                ),
+              );
+            },
+            child: Container(
+              width: 200,
+              margin: const EdgeInsets.only(right: 12),
+              child: ProductCard(product: product),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class VerticalProductCard extends StatelessWidget {
+  const VerticalProductCard({super.key, required this.products});
+
+  final List<Product> products;
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      itemCount: products.length,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 8,
+        mainAxisSpacing: 8,
+        childAspectRatio: 0.7,
+      ),
+      itemBuilder: (context, index) {
+        return GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ProductPage(product: saleProducts[index]),
+              ),
+            );
+          },
+
+          child: ProductCard(product: saleProducts[index], isGrid: true),
+        );
+      },
     );
   }
 }

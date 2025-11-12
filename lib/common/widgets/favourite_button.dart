@@ -4,13 +4,8 @@ import '../../utils/constants/color.dart';
 
 class FavoriteButton extends StatefulWidget {
   final bool isFavorite;
-  final bool mounted;
 
-  const FavoriteButton({
-    super.key,
-    required this.isFavorite,
-    required this.mounted,
-  });
+  const FavoriteButton({super.key, required this.isFavorite});
 
   @override
   State<FavoriteButton> createState() => _FavoriteButtonState();
@@ -30,11 +25,9 @@ class _FavoriteButtonState extends State<FavoriteButton> {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return IconButton(
       onPressed: () {
-        if (!mounted) return;
         setState(() {
           isFavorite = !isFavorite;
         });
-        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: isFavorite
