@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:scrollable_tab_view/scrollable_tab_view.dart';
 import '../../features/store/models/product.dart';
 import '../../../../common/widgets/product_card.dart';
-import 'package:scrollable_tab_view/scrollable_tab_view.dart';
 
 class ScrollableTabs extends StatefulWidget {
   final List<Product> allProducts;
@@ -26,7 +25,7 @@ class ScrollableTabsState extends State<ScrollableTabs>
   @override
   void initState() {
     // Initialize the TabController with a length of 2 and a vsync provided by this class
-    controller = TabController(length: 4, vsync: this);
+    controller = TabController(length: 5, vsync: this);
     super.initState();
   }
 
@@ -43,12 +42,15 @@ class ScrollableTabsState extends State<ScrollableTabs>
     return Column(
       children: [
         ScrollableTabBar(
+          tabAlignment: TabAlignment.start,
+          isScrollable: true,
           labelColor: dark ? KColor.textWhite : KColor.textPrimary,
           controller: controller,
           tabs: const [
             Tab(text: 'All products'),
             Tab(text: 'Bouquets'),
             Tab(text: 'Cards'),
+            Tab(text: 'Indoor Plants'),
             Tab(text: 'Indoor Plants'),
           ],
         ),
@@ -58,6 +60,7 @@ class ScrollableTabsState extends State<ScrollableTabs>
             VerticalProductCard(products: allProducts),
             VerticalProductCard(products: festiveProducts),
             VerticalProductCard(products: saleProducts),
+            Text('Indoor Plants coming soon!'),
             Text('Indoor Plants coming soon!'),
           ],
         ),
