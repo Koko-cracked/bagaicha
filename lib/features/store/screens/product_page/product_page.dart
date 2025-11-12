@@ -192,14 +192,13 @@ class _ProductPageState extends State<ProductPage>
                 ),
               ],
             ),
-
             Text(
               'Ratings & Reviews',
               style: Theme.of(context).textTheme.titleMedium,
             ),
             StarRating(widget: widget),
             ReviewList(widget: widget),
-            ProductDetails(products: suggestedProducts),
+            HorizontalProductCard(products: suggestedProducts),
           ],
         ),
       ),

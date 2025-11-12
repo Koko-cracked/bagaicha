@@ -52,8 +52,8 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-class ProductDetails extends StatelessWidget {
-  const ProductDetails({super.key, required this.products});
+class HorizontalProductCard extends StatelessWidget {
+  const HorizontalProductCard({super.key, required this.products});
 
   final List<Product> products;
 
@@ -105,17 +105,16 @@ class VerticalProductCard extends StatelessWidget {
         childAspectRatio: 0.7,
       ),
       itemBuilder: (context, index) {
+        final product = products[index];
         return GestureDetector(
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => ProductPage(product: saleProducts[index]),
-              ),
+              MaterialPageRoute(builder: (_) => ProductPage(product: product)),
             );
           },
 
-          child: ProductCard(product: saleProducts[index], isGrid: true),
+          child: ProductCard(product: product, isGrid: true),
         );
       },
     );

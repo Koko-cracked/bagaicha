@@ -3,7 +3,6 @@ import '../screens/home_screen/home_screen.dart';
 import '../../personalization/screens/user_profile/account_screen.dart';
 import '../../store/screens/wishlist_screen/wishlist_screen.dart';
 import '../screens/order_screen/order_screen.dart';
-import '../models/carousel_images.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -17,7 +16,7 @@ class _MainScreenState extends State<MainScreen> {
 
   // List of all your screens
   final List<Widget> _screens = [
-    HomeScreen(carouselImages: CarouselImages()), // Your existing home screen
+    HomeScreen(), // Your existing home screen
     AccountScreen(), // We'll create this
     WishlistScreen(), // We'll create this
     OrderScreen(), // We'll create this

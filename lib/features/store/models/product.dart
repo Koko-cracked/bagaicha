@@ -40,6 +40,7 @@ class Product {
   }) : expiresOn = expiresOn ?? DateTime.now().add(const Duration(days: 30));
 }
 
+final List<Product> allProducts = [...festiveProducts, ...saleProducts];
 // Festive products
 final List<Product> festiveProducts = [
   Product(
