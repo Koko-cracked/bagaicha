@@ -1,8 +1,10 @@
+import 'package:bagaicha/features/store/screens/product_page/product_page.dart';
 import 'package:flutter/material.dart';
 import '../../../../../utils/constants/color.dart';
 
 class QuantitySelector extends StatefulWidget {
-  const QuantitySelector({super.key});
+  const QuantitySelector({super.key, required this.widget});
+  final ProductPage widget;
   @override
   QuantitySelectorState createState() => QuantitySelectorState();
 }
@@ -64,7 +66,7 @@ class QuantitySelectorState extends State<QuantitySelector> {
               if (!mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('Added to cart'),
+                  content: Text('Added ${widget.widget.product.name} to cart'),
                   duration: Duration(milliseconds: 280),
                 ),
               ); // handle add to cart

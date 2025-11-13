@@ -1,28 +1,15 @@
 import 'package:flutter/material.dart';
 import '../../../../../utils/constants/color.dart';
 import '../product_page.dart';
-import '../../../../../common/widgets/favourite_button.dart';
 
-class addToCard_buyNow_button extends StatelessWidget {
-  const addToCard_buyNow_button({
-    super.key,
-    required this.isFavorite,
-    required this.widget,
-  });
-  final bool isFavorite;
+class BuyButton extends StatelessWidget {
+  const BuyButton({super.key, required this.widget});
   final ProductPage widget;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          flex: 3,
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: FavoriteButton(isFavorite: isFavorite),
-          ),
-        ),
         Expanded(
           flex: 5,
           child: Padding(

@@ -1,4 +1,5 @@
 import 'package:bagaicha/common/widgets/carousel_indicator.dart';
+import 'package:bagaicha/common/widgets/view_cart.dart';
 import 'package:bagaicha/common/widgets/quantity_selector.dart';
 import 'package:bagaicha/common/widgets/scrollable_tabs.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import '../../models/product.dart';
 import '../../../../common/widgets/product_card.dart';
 import 'widgets/star_rating.dart';
 import '../../../../common/widgets/search_tab.dart';
-import 'widgets/addtocart_buynow.dart';
+import 'widgets/buynow.dart';
 import '../../../../common/widgets/favourite_button.dart';
 import '../../../../utils/constants/sizes.dart';
 
@@ -21,25 +22,16 @@ class ProductPageState extends State<ProductPage> {
   bool isFavorite = false;
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final suggestedProducts = [
       festiveProducts,
       saleProducts,
     ].expand((x) => x).where((p) => p.name != widget.product.name).toList();
     return Scaffold(
-      bottomNavigationBar: addToCard_buyNow_button(
-        widget: widget,
-        isFavorite: isFavorite,
-      ),
       appBar: AppBar(
         title: SearchTab(),
         actions: [
-          FavoriteButton(isFavorite: !isFavorite),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.shopping_cart_outlined),
-            tooltip: 'View cart',
-          ),
+          FavoriteButton(isFavorite: isFavorite),
+          ViewCartButton(),
           const SizedBox(width: 8),
         ],
       ),
@@ -63,7 +55,7 @@ class ProductPageState extends State<ProductPage> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 10),
-            QuantitySelector(),
+            QuantitySelector(widget: widget),
             const SizedBox(height: 5),
             ScrollableTabs(
               tabTitles: ['Description', 'Expires on', 'Seller Info'],
@@ -80,6 +72,12 @@ class ProductPageState extends State<ProductPage> {
             HorizontalProductCard(products: suggestedProducts),
           ],
         ),
+      ),
+      bottomNavigationBar: Row(
+        children: [
+          Expanded(flex: 2, child: FavoriteButton(isFavorite: isFavorite)),
+          Expanded(flex: 9, child: BuyButton(widget: widget)),
+        ],
       ),
     );
   }
