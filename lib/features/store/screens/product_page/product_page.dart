@@ -34,7 +34,7 @@ class ProductPageState extends State<ProductPage> {
       appBar: AppBar(
         title: SearchTab(),
         actions: [
-          FavoriteButton(isFavorite: isFavorite),
+          FavoriteButton(isFavorite: !isFavorite),
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.shopping_cart_outlined),
