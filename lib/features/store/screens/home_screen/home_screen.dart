@@ -49,9 +49,20 @@ class HomeScreenState extends State<HomeScreen> {
               VerticalProductCard(products: saleProducts),
               SizedBox(height: KSizes.lg),
               ScrollableTabs(
-                allProducts: allProducts,
-                festiveProducts: festiveProducts,
-                saleProducts: saleProducts,
+                tabTitles: [
+                  'All Products',
+                  'Bouquets',
+                  'Cards',
+                  'Indoor Plants',
+                  'Outdoor Plants',
+                ],
+                tabViews: [
+                  VerticalProductCard(products: allProducts),
+                  VerticalProductCard(products: festiveProducts),
+                  VerticalProductCard(products: saleProducts),
+                  Text('Indoor Plants coming soon!'),
+                  Text('Outdoor plants coming soon!'),
+                ],
               ),
             ],
           ),

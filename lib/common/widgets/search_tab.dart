@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
 class SearchTab extends StatelessWidget {
-  const SearchTab({super.key, required TextEditingController searchController})
-    : _searchController = searchController;
-
-  final TextEditingController _searchController;
+  const SearchTab({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final TextEditingController searchController = TextEditingController();
     return Container(
       width: double.infinity,
       height: 40,
@@ -18,7 +16,7 @@ class SearchTab extends StatelessWidget {
       ),
       child: TextField(
         readOnly: true,
-        controller: _searchController,
+        controller: searchController,
         decoration: InputDecoration(
           prefixIcon: const Icon(Icons.search, color: Colors.grey),
           hintText: 'Search products...',

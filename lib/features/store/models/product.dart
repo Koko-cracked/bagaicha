@@ -24,6 +24,7 @@ class Product {
   final String detailedDescription;
   final DateTime expiresOn;
   final List<Review> reviews;
+  final String sellerInfo;
 
   Product({
     required this.id,
@@ -37,6 +38,7 @@ class Product {
     this.detailedDescription = '',
     DateTime? expiresOn,
     this.reviews = const [],
+    required this.sellerInfo,
   }) : expiresOn = expiresOn ?? DateTime.now().add(const Duration(days: 30));
 }
 
@@ -72,6 +74,7 @@ final List<Product> festiveProducts = [
         date: DateTime(2024, 9, 12),
       ),
     ],
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
   Product(
     id: '2',
@@ -102,6 +105,7 @@ final List<Product> festiveProducts = [
         date: DateTime(2024, 10, 7),
       ),
     ],
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
   Product(
     id: '3',
@@ -117,6 +121,7 @@ final List<Product> festiveProducts = [
     detailedDescription:
         'Our Festival Rose Arrangement is a stunning collection of fresh roses, perfect for adding elegance to any special occasion. Handpicked for their vibrant colors and fragrance, these roses are arranged beautifully to create a centerpiece that will captivate your guests. Ideal for festivals, celebrations, or as a thoughtful gift.',
     expiresOn: DateTime.now().add(const Duration(days: 15)),
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
   Product(
     id: '4',
@@ -146,6 +151,7 @@ final List<Product> festiveProducts = [
         date: DateTime(2024, 9, 22),
       ),
     ],
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
 ];
 
@@ -181,6 +187,7 @@ final List<Product> saleProducts = [
         date: DateTime(2024, 8, 18),
       ),
     ],
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
   Product(
     id: '6',
@@ -213,6 +220,7 @@ final List<Product> saleProducts = [
         date: DateTime(2024, 7, 12),
       ),
     ],
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
   Product(
     id: '7',
@@ -245,5 +253,6 @@ final List<Product> saleProducts = [
         date: DateTime(2024, 6, 8),
       ),
     ],
+    sellerInfo: 'Mark Flowers Kshetrapur Pvt Ltd',
   ),
 ];
