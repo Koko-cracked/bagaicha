@@ -1,55 +1,24 @@
+import 'package:bagaicha/core/providers/wishlist_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../utils/constants/color.dart';
+class FavoriteButton extends ConsumerWidget {
+  final String productId;
 
-class FavoriteButton extends StatefulWidget {
-  final bool isFavorite;
-
-  const FavoriteButton({super.key, required this.isFavorite});
-
-  @override
-  State<FavoriteButton> createState() => _FavoriteButtonState();
-}
-
-class _FavoriteButtonState extends State<FavoriteButton> {
-  late bool isFavorite;
+  const FavoriteButton({super.key, required this.productId});
 
   @override
-  void initState() {
-    super.initState();
-    isFavorite = widget.isFavorite;
-  }
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wishlist = ref.watch(wishlistProvider); // WATCH the provider
+    final isFav = wishlist.contains(productId);
 
-  @override
-  Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return IconButton(
+      icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+      color: isFav ? Colors.red : null,
       onPressed: () {
-        setState(() {
-          isFavorite = !isFavorite;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: isFavorite
-                ? Text('Added to wishlist')
-                : Text('Removed from wishlist'),
-            duration: Duration(milliseconds: 280),
-          ),
-        );
+        // READ the notifier and call toggle -> mutates the shared list
+        ref.read(wishlistProvider.notifier).toggle(productId);
       },
-      icon: AnimatedSwitcher(
-        duration: Duration(milliseconds: 280),
-        transitionBuilder: (child, animation) =>
-            ScaleTransition(scale: animation, child: child),
-        child: Icon(
-          isFavorite ? Icons.favorite : Icons.favorite_border,
-          key: ValueKey(isFavorite),
-          color: isFavorite
-              ? KColor.primary
-              : (dark ? KColor.white : KColor.black),
-        ),
-      ),
-      tooltip: 'Add to favorites',
     );
   }
 }
