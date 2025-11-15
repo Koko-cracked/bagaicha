@@ -1,14 +1,14 @@
-import 'package:flutter_riverpod/legacy.dart';
+import 'package:bagaicha/features/store/models/product.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'wishlist_provider.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class WishlistNotifier extends _$WishlistNotifier {
   WishlistNotifier() : super();
 
   @override
   List<String> build() {
-    return const [];
+    return [];
   }
 
   void toggle(String productId) {

@@ -3,6 +3,7 @@ import 'package:bagaicha/common/widgets/view_cart.dart';
 import 'package:bagaicha/common/widgets/quantity_selector.dart';
 import 'package:bagaicha/common/widgets/scrollable_tabs.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/product.dart';
 import '../../../../common/widgets/product_card.dart';
 import 'widgets/star_rating.dart';
@@ -11,15 +12,14 @@ import 'widgets/buynow.dart';
 import '../../../../common/widgets/favourite_button.dart';
 import '../../../../utils/constants/sizes.dart';
 
-class ProductPage extends StatefulWidget {
+class ProductPage extends ConsumerStatefulWidget {
   final Product product; // take product as input
   const ProductPage({super.key, required this.product});
   @override
-  ProductPageState createState() => ProductPageState();
+  ConsumerState<ProductPage> createState() => ProductPageState();
 }
 
-class ProductPageState extends State<ProductPage> {
-  bool isFavorite = false;
+class ProductPageState extends ConsumerState<ProductPage> {
   @override
   Widget build(BuildContext context) {
     final suggestedProducts = [

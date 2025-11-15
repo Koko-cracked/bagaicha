@@ -20,7 +20,7 @@ final class WishlistNotifierProvider
         argument: null,
         retry: null,
         name: r'wishlistProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -41,7 +41,7 @@ final class WishlistNotifierProvider
   }
 }
 
-String _$wishlistNotifierHash() => r'5b54241374d4fef75b1ee9b06542fa32c6b8649f';
+String _$wishlistNotifierHash() => r'56a58104f7eefd3cf69d191fbbb12d21547750ad';
 
 abstract class _$WishlistNotifier extends $Notifier<List<String>> {
   List<String> build();
