@@ -15,10 +15,7 @@ class OrderScreen extends ConsumerStatefulWidget {
 class _OrderScreenState extends ConsumerState<OrderScreen> {
   @override
   Widget build(BuildContext context) {
-    final wishlistItems = ref.watch(wishlistProvider);
-    final favoriteProducts = allProducts
-        .where((p) => wishlistItems.contains(p.id))
-        .toList();
+    final wishlistItems = ref.watch(wishlistProvider).toList();
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -31,9 +28,9 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            favoriteProducts.isEmpty
-                ? Text('No favorites yet')
-                : HorizontalProductCard(products: favoriteProducts),
+            wishlistItems.isEmpty
+                ? Text('No items in cart yet.')
+                : VerticalProductCard(products: wishlistItems),
           ],
         ),
       ),

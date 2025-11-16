@@ -40,6 +40,14 @@ class Product {
     this.reviews = const [],
     required this.sellerInfo,
   }) : expiresOn = expiresOn ?? DateTime.now().add(const Duration(days: 30));
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is Product && other.id == id;
+  }
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
 final List<Product> allProducts = [...festiveProducts, ...saleProducts];

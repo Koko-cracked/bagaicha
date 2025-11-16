@@ -7,22 +7,21 @@ class WishlistNotifier extends _$WishlistNotifier {
   WishlistNotifier() : super();
 
   @override
-  List<String> build() {
-    return [];
+  Set<Product> build() {
+    return {};
   }
 
-  void toggle(String productId) {
-    if (state.contains(productId)) {
+  void toggle(Product product) {
+    if (state.contains(product)) {
       // remove
-      state = state.where((id) => id != productId).toList();
+      state = {...state}..remove(product);
     } else {
-      // add
-      state = [...state, productId];
+      state = {...state}..add(product);
     }
   }
 
   // optional helper: quickly check if a product is favorite
-  bool isFavorite(String productId) {
-    return state.contains(productId);
+  bool isFavorite(Product product) {
+    return state.contains(product);
   }
 }

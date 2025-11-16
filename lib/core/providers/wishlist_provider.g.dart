@@ -13,7 +13,7 @@ part of 'wishlist_provider.dart';
 const wishlistProvider = WishlistNotifierProvider._();
 
 final class WishlistNotifierProvider
-    extends $NotifierProvider<WishlistNotifier, List<String>> {
+    extends $NotifierProvider<WishlistNotifier, Set<Product>> {
   const WishlistNotifierProvider._()
     : super(
         from: null,
@@ -33,28 +33,28 @@ final class WishlistNotifierProvider
   WishlistNotifier create() => WishlistNotifier();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<String> value) {
+  Override overrideWithValue(Set<Product> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<List<String>>(value),
+      providerOverride: $SyncValueProvider<Set<Product>>(value),
     );
   }
 }
 
-String _$wishlistNotifierHash() => r'56a58104f7eefd3cf69d191fbbb12d21547750ad';
+String _$wishlistNotifierHash() => r'31558b1b3ec167706b6ed981ec681d13b99dee65';
 
-abstract class _$WishlistNotifier extends $Notifier<List<String>> {
-  List<String> build();
+abstract class _$WishlistNotifier extends $Notifier<Set<Product>> {
+  Set<Product> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<String>, List<String>>;
+    final ref = this.ref as $Ref<Set<Product>, Set<Product>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<String>, List<String>>,
-              List<String>,
+              AnyNotifier<Set<Product>, Set<Product>>,
+              Set<Product>,
               Object?,
               Object?
             >;

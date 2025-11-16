@@ -30,7 +30,7 @@ class ProductPageState extends ConsumerState<ProductPage> {
       appBar: AppBar(
         title: SearchTab(),
         actions: [
-          FavoriteButton(productId: widget.product.id),
+          FavoriteButton(product: widget.product),
           ViewCartButton(),
           const SizedBox(width: 8),
         ],
@@ -75,10 +75,7 @@ class ProductPageState extends ConsumerState<ProductPage> {
       ),
       bottomNavigationBar: Row(
         children: [
-          Expanded(
-            flex: 2,
-            child: FavoriteButton(productId: widget.product.id),
-          ),
+          Expanded(flex: 2, child: FavoriteButton(product: widget.product)),
           Expanded(flex: 9, child: BuyButton(widget: widget)),
         ],
       ),

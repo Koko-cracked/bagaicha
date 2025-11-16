@@ -1,40 +1,36 @@
+// lib/screens/main_screen.dart
+import 'package:bagaicha/core/providers/navigation_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../screens/home_screen/home_screen.dart';
 import '../../personalization/screens/user_profile/account_screen.dart';
 import '../screens/order_screen/order_screen.dart';
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends ConsumerStatefulWidget {
   const MainScreen({super.key});
 
   @override
   _MainScreenState createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
-  int _currentIndex = 0;
-
-  // List of all your screens
-  final List<Widget> _screens = [
-    HomeScreen(), // Your existing home screen
-    OrderScreen(), // We'll create this
-    AccountScreen(), // We'll create this
+class _MainScreenState extends ConsumerState<MainScreen> {
+  final List<Widget> _screens = const [
+    HomeScreen(),
+    OrderScreen(),
+    AccountScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // Show the current screen
-      body: _screens[_currentIndex],
+    final currentIndex = ref.watch(bottomNavIndexProvider);
 
-      // Bottom Navigation Bar
+    return Scaffold(
+      body: _screens[currentIndex],
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        type: BottomNavigationBarType.fixed, // Important for more than 3 items
+        currentIndex: currentIndex,
+        onTap: (index) =>
+            ref.read(bottomNavIndexProvider.notifier).state = index,
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
