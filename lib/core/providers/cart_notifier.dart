@@ -1,6 +1,5 @@
-import 'package:bagaicha/features/store/models/product.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-part 'wishlist_provider.g.dart';
+part 'cart_notifier.g.dart';
 
 @Riverpod(keepAlive: true)
 class CartNotifier extends _$CartNotifier {

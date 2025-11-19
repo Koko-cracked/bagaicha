@@ -1,6 +1,5 @@
 import 'package:bagaicha/common/widgets/product_card.dart';
 import 'package:bagaicha/core/providers/wishlist_provider.dart';
-import 'package:bagaicha/features/store/models/product.dart';
 import 'package:bagaicha/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,3 +36,6 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     );
   }
 }
+/* wishlistItems.isEmpty
+                ? Text('No items in cart yet.')
+                : VerticalProductCard(products: wishlistItems),*/
