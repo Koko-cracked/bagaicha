@@ -36,6 +36,8 @@ dependencies:
   iconsax_flutter: ^1.0.1
   readmore: ^3.0.0
   flutter_riverpod: ^3.0.3
+  supabase_flutter: ^2.3.4
+  dio: ^5.3.2  # for API style calls
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -48,6 +50,7 @@ dependencies:
   shared_preferences: ^2.5.3
   flutter_secure_storage: ^9.2.4
   riverpod_annotation: ^3.0.3
+  animate_do: ^4.2.0
 
 dev_dependencies:
   flutter_test:

@@ -35,6 +35,8 @@ class KSizes {
   // Input Fields
   static const double inputRadius = 12.0;
   static const double inputSpacing = 16.0;
+  static const double defaultSpace = 24.0;
+  static const double spaceBtwSections = 32.0;
 
   // General UI
   static const double cardElevation = 2.0;

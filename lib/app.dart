@@ -1,4 +1,5 @@
-import '../features/store/screens/main_screen.dart';
+import 'package:bagaicha/core/router/app_router.dart';
+import 'package:bagaicha/features/authentication/screens/login/auth_gate.dart';
 import 'package:flutter/material.dart';
 import 'utils/theme/theme.dart';
 
@@ -12,8 +13,10 @@ class MyApp extends StatelessWidget {
 
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      home: MainScreen(),
+      home: AuthGate(),
       debugShowCheckedModeBanner: false,
+      onGenerateRoute: AppRouter.generateRoute,
+      initialRoute: '/',
     );
   }
 }

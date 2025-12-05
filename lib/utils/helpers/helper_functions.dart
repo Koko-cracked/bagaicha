@@ -5,8 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:uuid/uuid.dart';
 
 class HelperFunctions {
-  HelperFunctions._(); // private constructor
-
   /// ---------------------------
   /// Snackbar / Toast
   /// ---------------------------
@@ -64,6 +62,34 @@ class HelperFunctions {
   static Future<String?> getFromClipboard() async {
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     return data?.text;
+  }
+
+  /// ---------------------------
+  /// Validators
+  /// ---------------------------
+  String? requiredValidator(String? v) {
+    if (v == null || v.trim().isEmpty) return 'Required';
+    return null;
+  }
+
+  String? emailValidator(String? v) {
+    if (v == null || v.trim().isEmpty) return 'Required';
+    final email = v.trim();
+    final emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+    if (!emailRegex.hasMatch(email)) return 'Invalid email';
+    return null;
+  }
+
+  String? passwordValidator(String? v) {
+    if (v == null || v.isEmpty) return 'Required';
+    if (v.length < 6) return 'At least 6 characters';
+    return null;
+  }
+
+  String? confirmPasswordValidator(String? v, String? password) {
+    if (v == null || v.isEmpty) return 'Required';
+    if (v != password) return 'Passwords do not match';
+    return null;
   }
 
   /// ---------------------------
