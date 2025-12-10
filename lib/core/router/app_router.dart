@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:bagaicha/features/authentication/screens/login/login.dart';
 import 'package:bagaicha/features/authentication/screens/login/signup.dart';
 import 'package:bagaicha/features/store/screens/main_screen.dart';
-import 'package:bagaicha/core/providers/auth_state_provider.dart';
 import 'package:bagaicha/features/authentication/screens/login/auth_gate.dart';
 
 class AppRouter {

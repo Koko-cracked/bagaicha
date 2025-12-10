@@ -2,6 +2,7 @@ import 'package:bagaicha/core/providers/auth_repository_provider.dart';
 import 'package:bagaicha/core/repos/auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 part 'auth_notifier.g.dart';
 
 @riverpod
@@ -23,7 +24,7 @@ class AuthNotifier extends _$AuthNotifier {
     state = const AsyncLoading();
 
     try {
-      final res = await _repo.signUp(
+      await _repo.signUp(
         name: name,
         email: email,
         password: password,
@@ -31,18 +32,11 @@ class AuthNotifier extends _$AuthNotifier {
         address: address,
       );
 
-      if (res.user == null) {
-        state = AsyncError(
-          "Signup successful. Please verify your email.",
-          StackTrace.current,
-        );
-        return;
-      }
-
+      // Signup successful: user must verify email
       state = const AsyncData(null);
     } on AuthException catch (e) {
       state = AsyncError(_mapError(e.message), StackTrace.current);
-    } catch (e) {
+    } catch (_) {
       state = AsyncError("Unexpected error occurred.", StackTrace.current);
     }
   }
@@ -51,23 +45,18 @@ class AuthNotifier extends _$AuthNotifier {
     state = const AsyncLoading();
 
     try {
-      final res = await _repo.signIn(email: email, password: password);
+      await _repo.signIn(email: email, password: password);
 
-      // If no error thrown → login was successful
-      if (res.user != null) {
-        state = const AsyncData(null);
-      } else {
-        // Edge case (rare)
-        state = AsyncError(
-          "Unexpected response. Please try again.",
-          StackTrace.current,
-        );
-      }
+      state = const AsyncData(null);
     } on AuthException catch (e) {
       state = AsyncError(_mapError(e.message), StackTrace.current);
-    } catch (e) {
+    } catch (_) {
       state = AsyncError("Unexpected error occurred.", StackTrace.current);
     }
+  }
+
+  Future<void> signOut() async {
+    await _repo.signOut();
   }
 
   String _mapError(String msg) {

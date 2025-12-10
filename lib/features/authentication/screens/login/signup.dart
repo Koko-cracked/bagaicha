@@ -61,7 +61,10 @@ class _SignupPageState extends ConsumerState<SignupPage> {
             context,
             message: "Signup Successfull, Please log in.",
           );
-          Navigator.pop(context); // go back to login page
+          Navigator.pushReplacementNamed(
+            context,
+            '/login',
+          ); // go back to login page
         },
         loading: () {
           // optional: show loading overlay (not required now)

@@ -13,11 +13,24 @@ class AuthRepository {
     required String phone,
     required String address,
   }) async {
-    return _supabase.auth.signUp(
+    final res = await _supabase.auth.signUp(
       email: email,
       password: password,
       data: {'name': name, 'phone': phone, 'address': address},
     );
+
+    // If user was created (even with email confirmation ON)
+    if (res.user != null) {
+      // Insert into profiles table
+      await _supabase.from('profiles').upsert({
+        'id': res.user!.id,
+        'name': name,
+        'phone': phone,
+        'address': address,
+      });
+    }
+
+    return res;
   }
 
   /// LOGIN
@@ -25,12 +38,22 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    return _supabase.auth.signInWithPassword(email: email, password: password);
+    final res = await _supabase.auth.signInWithPassword(
+      email: email,
+      password: password,
+    );
+
+    // If using email verification in future:
+    if (res.user != null && res.user!.emailConfirmedAt == null) {
+      throw Exception("Please verify your email before signing in.");
+    }
+
+    return res;
   }
 
   /// LOGOUT
   Future<void> signOut() async {
-    _supabase.auth.signOut();
+    await _supabase.auth.signOut();
   }
 
   /// CURRENT SESSION
