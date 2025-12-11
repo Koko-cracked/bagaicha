@@ -1,3 +1,4 @@
+import 'package:bagaicha/features/personalization/screens/user_profile/profile_screen/user_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:bagaicha/features/authentication/screens/login/login.dart';
 import 'package:bagaicha/features/authentication/screens/login/signup.dart';
@@ -18,6 +19,9 @@ class AppRouter {
 
       case '/main':
         return MaterialPageRoute(builder: (_) => const MainScreen());
+
+      case '/userProfile':
+        return MaterialPageRoute(builder: (_) => const UserProfile());
 
       default:
         return MaterialPageRoute(
