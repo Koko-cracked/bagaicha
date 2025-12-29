@@ -54,7 +54,7 @@ class HomeScreenState extends State<HomeScreen> {
                   'Bouquets',
                   'Cards',
                   'Indoor Plants',
-                  'Outdoor Plants',
+                  'Gamala Biruwa',
                 ],
                 tabViews: [
                   VerticalProductCard(products: allProducts),
