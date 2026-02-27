@@ -1,16 +1,90 @@
-# bagaicha
+🌸 Bagaicha – Flower Delivery App (Work in Progress)
 
-A new Flutter project.
+Bagaicha is a Flutter-based flower delivery application currently under development.
+This project focuses on building a scalable frontend architecture with proper state management and backend authentication using Supabase.
 
-## Getting Started
+This repository represents my understanding of Flutter app structure, state management, and backend integration.
 
-This project is a starting point for a Flutter application.
+📌 Current Status
 
-A few resources to get you started if this is your first Flutter project:
+The project is not fully completed.
+Core authentication and frontend architecture have been implemented. Order management and payment features are planned for future development.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+🔐 Backend Implementation (Supabase)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+User registration and login
+
+Supabase authentication integration
+
+Session handling
+
+Backend project setup and configuration
+
+The authentication flow is fully functional and connected to the Flutter frontend.
+
+📱 Frontend Implementation (Flutter)
+State Management
+
+Implemented using Riverpod
+
+Structured provider-based architecture
+
+Separation of UI and business logic
+
+Reactive UI updates
+
+UI & Components
+
+Reusable product card widgets
+
+Grid-based product listing layout
+
+Wishlist feature with add/remove functionality
+
+Clean and organized folder structure
+
+The focus was on building a maintainable structure rather than quickly assembling UI screens.
+
+🛠 Tech Stack
+
+Flutter
+
+Riverpod
+
+Supabase
+
+PostgreSQL (via Supabase)
+
+🧠 What This Project Demonstrates
+
+Understanding of Flutter application structure
+
+Practical implementation of Riverpod
+
+Backend authentication integration
+
+Clean separation of concerns
+
+Reusable component design
+
+Ability to plan scalable architecture before feature expansion
+
+📦 Planned Features
+
+Cart management
+
+Order placement system
+
+Payment integration
+
+Admin and delivery roles
+
+Order tracking
+
+🚀 Running the Project
+git clone https://github.com/Koko-cracked/bagaicha.git
+cd bagaicha
+flutter pub get
+flutter run
+
+Supabase environment configuration is required before running.
